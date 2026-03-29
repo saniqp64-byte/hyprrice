@@ -1,0 +1,120 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF";
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: #D3C6AA; /* Foreground */
+}
+
+/* Общие стили для контейнеров модулей */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: #272E33; /* Background 0 */
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding: 2px 8px;
+}
+
+.modules-left {
+    border-radius: 0 15px 15px 0;
+}
+
+.modules-center {
+    border-radius: 15px;
+}
+
+.modules-right {
+    border-radius: 15px 0 0 15px;
+}
+
+/* Стили отдельных модулей */
+#workspaces button {
+    padding: 0 5px;
+    color: #7A8478; /* Grey 0 */
+}
+
+#workspaces button.active {
+    color: #A7C080; /* Green */
+}
+
+#workspaces button.urgent {
+    color: #E67E80; /* Red */
+}
+
+#clock {
+    color: #7FBBB3; /* Blue */
+    font-weight: bold;
+}
+
+#pulseaudio {
+    color: #DBBC7F; /* Yellow */
+}
+
+#pulseaudio.muted {
+    color: #E67E80; /* Red */
+}
+
+#bluetooth {
+    color: #7FBBB3; /* Blue */
+}
+
+#network {
+    color: #83C092; /* Aqua */
+}
+
+#battery {
+    color: #A7C080; /* Green */
+}
+
+#battery.warning:not(.charging) {
+    color: #E69875; /* Orange */
+}
+
+#battery.critical:not(.charging) {
+    color: #E67E80; /* Red */
+    animation: blink 0.5s linear infinite alternate;
+}
+
+#cpu {
+    color: #D699B6; /* Purple */
+}
+
+#memory {
+    color: #E69875; /* Orange */
+}
+
+#temperature {
+    color: #83C092; /* Aqua */
+}
+
+#temperature.critical {
+    color: #E67E80; /* Red */
+}
+
+#tray {
+    padding: 0 10px;
+}
+
+#custom-logo {
+    color: #A7C080; /* Green */
+    padding: 0 12px;
+}
+
+/* Анимация критического разряда */
+@keyframes blink {
+    to {
+        background-color: #E67E80;
+        color: #272E33;
+    }
+}
+
+/* Фикс отступов */
+#battery, #bluetooth, #pulseaudio, #network, #cpu, #memory, #clock, #tray {
+    padding: 0 8px;
+}
